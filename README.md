@@ -2,7 +2,7 @@
 
 ## Introduction
 
-TODO: Add brief introduction to the apps goal.
+TODO: Add brief introduction to the apps goal. 
 
 TODO: Add one or more screenshots of the app, when you finalized the UI.
 
