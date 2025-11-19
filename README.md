@@ -18,7 +18,7 @@ TODO: Add simple diagram that explains the architecture.
 
 | **#** | **As a <type of user>** | **I want/need to <perform a task>**                                | **so that <achieve some goal>**                  | **Acceptance Criteria** |
 | ----- | ----------------------- | ------------------------------------------------------------------ | ------------------------------------------------ | ----------------------- |
-| US1   | As a user,              | I want to search for a lecture room by name or number,             | so that I can arrive on time without confusion.  | TODO                    |
+| US1   | As a user,              | I want to search for a lecture room by name or number,             | so that I can arrive on time without confusion.  | TODo                   |
 | US2   | As a user,              | I want to filter locations based on their type,                    | so that I have an overview of all meeting rooms. | TODO                    |
 | US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | TODO                    |
 | US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | TODO                    |
