@@ -23,7 +23,7 @@ TODO: Add simple diagram that explains the architecture.
 | US3   | As a user,              | I want visual navigation instructions for a location,              | so that I know in which direction I have to go.  | Directions include nearest entrance, required stairs, left or right hints, and a simple landmark sentence. Static floor sketch highlights the room and key landmarks.                    |
 | US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | POIs grouped by category. Each POI shows short description and opening hours (if available).                    |
 | US5   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
-| US6   | As a User                    | View opening hours or typical busy times for POIs           | I can plan my visit                                         | POI page shows static opening hours or typical busy times notes.                |
+| US6   | As a User,                    |I want to View opening hours or typical busy times for POIs           | so that I can plan my visit                                         | POI page shows static opening hours or typical busy times notes.                |
 | US7   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
 | US8   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
 
