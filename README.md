@@ -24,7 +24,7 @@ TODO: Add simple diagram that explains the architecture.
 | US4   | As a user,              | I want to explore points of interest like the library or cafeteria | so that I can experience campus life.            | POIs grouped by category. Each POI shows short description and opening hours (if available).                    |
 | US5   | As a user,              |I want to Save frequently visited rooms,                            |so that I can access them quickly.      |Save button on room pages. Saved rooms list is accessible from the main menu.  Items removable.                   |
 | US6   | As a User,                    |I want to View opening hours or typical busy times for POIs           | so that I can plan my visit                                         | POI page shows static opening hours or typical busy times notes.                |
-| US7   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
+| US7 | As a user with accessibility needs, | I want to get accessibility-friendly directions, | so that I can avoid stairs and navigate using ramps or elevators. | Accessibility toggle in filters. When active, directions avoid stairs and prioritize elevators/ramps. Floor diagram highlights accessible paths and labels ramps/elevators. |
 | US8   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
 
 ### Development Status
