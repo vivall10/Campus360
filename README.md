@@ -26,7 +26,7 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 | US5   | As a user,              |I want to Save frequently visited rooms,                            |so that I can access them quickly.      |Save button on room pages. Saved rooms list is accessible from the main menu.  Items removable.                   |
 | US6   | As a User,                    |I want to View opening hours or typical busy times for POIs           | so that I can plan my visit                                         | POI page shows static opening hours or typical busy times notes.                |
 | US7 | As a user with accessibility needs, | I want to get accessibility friendly directions, | so that I can avoid stairs and navigate using lifts. | Accessibility toggle in filters. When active, directions avoid stairs and prioritize lifts. Floor diagram highlights accessible paths and labels lifts. |
-| US8   | TODO                    | TODO                                                               | TODO                                             | TODO                    |
+| US8 | As a visitor, | I want to switch the app language (English/Swedish), | so that I can use the app comfortably. | Language selector available in Settings. All UI text updates immediately after selecting a language. Preference is saved for future app launches. |
 
 ### Development Status
 
