@@ -56,21 +56,12 @@ Use
 
 ### Build
 
-Building the Campus360 application as an APK uses the Android build system, which Gradle powers. When you open the project in Android Studio, all necessary dependencies sync automatically. This allows the app to be compiled for both debug and release modes. You can generate the APK either through the Android Studio interface by selecting Build → Build APK(s) or by using Gradle commands in the command line. For a debug build, use ./gradlew assembleDebug; for a production-ready build, use ./gradlew assembleRelease. To create a release APK, you also need to generate or provide a secure keystore for signing the application.
-
-Once the APK is built, Android Studio saves it in the project’s app/build/outputs/apk/ directory. You can install debug APKs immediately. Signed release APKs are ready for distribution. The build process ensures the app is packaged with all necessary resources, compiled code, and configuration files, making it suitable for installation on any compatible Android device.
-
-You can run the application in two ways: using an emulator or a physical Android device. Android Studio includes a Device Manager where developers can create virtual devices with different models and Android versions. After launching the emulator, you can deploy the app directly with the Run button. This automatically installs and launches the app on the virtual device.
-
-You can also run the app on a physical device for real-world testing. This requires enabling Developer Mode and USB Debugging on the phone, connecting it via USB, and checking the connection with the adb devices command. Once the device is recognized, you can deploy the APK using Android Studio or the adb install app-debug.apk command. This setup lets developers assess performance, navigation, and UI behavior on actual hardware.
-
-These steps simplify the build and deployment workflow. They allow for seamless testing across both emulators and real devices and provide a reliable process for producing distributable APK files.
-
-### Test
+Generate a debug APK:
 
 ```sh
-./gradlew test --rerun-tasks
-```
+./gradlew assembleDebug
+
+
 
 ### Run
 
