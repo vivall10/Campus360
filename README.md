@@ -57,19 +57,18 @@ Use
 ### Build
 
 Generate a debug APK:
-
-```sh
+'''sh
 ./gradlew assembleDebug
+
+### Test
+'''sh
+./gradlew test --rerun-tasks
 
 
 
 ### Run
+./gradlew installDebug
 
-The Campus360 app can be executed either on an Android emulator or a physical Android device. When running the app on an emulator, Android Studio’s Device Manager is used to create and start a virtual device. Once the emulator is active, selecting the Run option in Android Studio automatically builds and launches the application on that virtual device. This approach is helpful for quickly testing layouts, features, and navigation across different screen sizes.
-
-The application can also be run on a real Android phone. To enable this, the device must have Developer Options and USB Debugging activated. After connecting the phone to a computer via USB, Android Studio detects it as a deployment target. Choosing the device and pressing Run installs the app directly onto the phone, allowing testing in a real-world environment.
-
-Running the app on both an emulator and a physical device provides a complete understanding of its performance, behavior, and usability before final deployment.
 
 ## License
 MIT License
