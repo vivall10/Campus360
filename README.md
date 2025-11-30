@@ -55,20 +55,21 @@ Use
 ## How to Use
 
 ### Build
-
 Generate a debug APK:
-'''sh
+
+``` bash
 ./gradlew assembleDebug
-
+```
 ### Test
-'''sh
+```sh
 ./gradlew test --rerun-tasks
-
+```
 
 
 ### Run
+```sh
 ./gradlew installDebug
-
+```
 
 ## License
 MIT License
