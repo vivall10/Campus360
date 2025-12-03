@@ -1,5 +1,7 @@
 # Campus360
 
+[![Android CI](https://github.com/bth-dipt-pa1469/h25-team06-campus360/actions/workflows/android.yml/badge.svg)](https://github.com/bth-dipt-pa1469/h25-team06-campus360/actions/workflows/android.yml)
+
 ## Introduction
 Campus360 is an Android app that helps students, staff, and visitors at the Blekinge Institute of Technology (BTH) navigate the campus with ease. Finding the right lecture hall or office in large buildings can be difficult, especially since services like Google Maps do not offer indoor directions.
 
