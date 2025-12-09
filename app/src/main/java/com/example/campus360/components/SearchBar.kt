@@ -19,7 +19,7 @@ fun SearchBar(query: String, onQueryChange: (String) -> Unit, onClear: () -> Uni
         value = query,
         onValueChange = onQueryChange,
         modifier = Modifier.fillMaxWidth(),
-        placeholder = { Text("Search rooms e.g. J1620") },
+        placeholder =  { Text("Search rooms e.g. J1620") },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search") },
         trailingIcon = {
             if (query.isNotEmpty()) IconButton(onClick = onClear) {

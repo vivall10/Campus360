@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModel
 
 class SettingsViewModel : ViewModel() {
 
-    var language by mutableStateOf("en") // "en" or "sv"
+    var language by mutableStateOf("en") // "en" or "sv" short
         private set
 
     var preferAccessibleRoutes by mutableStateOf(false)

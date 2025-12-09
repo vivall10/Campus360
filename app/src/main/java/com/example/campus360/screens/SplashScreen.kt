@@ -16,7 +16,7 @@ import com.example.campus360.R
 
 @Composable
 fun SplashScreen(navController: NavController) {
-    LaunchedEffect(Unit) {
+    LaunchedEffect( Unit) {
         delay(1200)
         navController.navigate("home") { popUpTo("splash") { inclusive = true } }
     }
