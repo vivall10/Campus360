@@ -15,7 +15,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.campus360.viewmodel.RoomViewModel
 
-@Composable
+@Composable 
 fun RoomDetailScreen(navController: NavController, roomId: String?, vm: RoomViewModel = viewModel()) {
     LaunchedEffect(roomId) { vm.loadRoom(roomId) }
     val room = vm.room

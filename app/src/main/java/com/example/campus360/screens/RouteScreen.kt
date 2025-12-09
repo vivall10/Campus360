@@ -29,7 +29,7 @@ fun RouteScreen(
     }
 
     val steps = routeVm.steps
-    val currentIndex = routeVm.currentIndex
+    val currentIndex  = routeVm.currentIndex
     val currentStep = routeVm.currentStep()
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
