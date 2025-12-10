@@ -11,7 +11,7 @@ import com.example.campus360.screens.*
 
 @Composable
 fun AppNav() {
-    val navController = rememberNavController()
+    val navController =  rememberNavController()
     NavGraph(navController)
 }
 
