@@ -21,7 +21,7 @@ import com.example.campus360.viewmodel.SettingsViewModel
 fun RouteScreen(
     navController: NavController,
     routeId: String?,
-    routeVm: RouteViewModel = viewModel(),
+    routeVm: RouteViewModel =  viewModel(),
     settingsVm: SettingsViewModel = viewModel()   // ✅ FIXED HERE
 ) {
     LaunchedEffect(routeId, settingsVm.preferAccessibleRoutes) {
