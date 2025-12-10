@@ -21,7 +21,7 @@ fun POIScreen(navController: NavController, category: String?, vm: POIViewModel 
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
         Text(text = category ?: "Points of Interest", style = androidx.compose.material3.MaterialTheme.typography.titleMedium)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         LazyColumn {
             items(vm.pois) { poi ->
                 ListItem(
