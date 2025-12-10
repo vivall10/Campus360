@@ -23,10 +23,10 @@ fun RoomDetailScreen(navController: NavController, roomId: String?, vm: RoomView
 
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-            IconButton(onClick = { navController.navigateUp() }) {
+            IconButton(onClick =  { navController.navigateUp() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier  = Modifier.width(8.dp))
             Text(room?.name ?: "Room", style = MaterialTheme.typography.headlineSmall)
         }
 

@@ -14,14 +14,14 @@ import com.example.campus360.model.RouteStep
 
 @Composable
 fun RouteStepCard(step: RouteStep, modifier: Modifier = Modifier) {
-    Card(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
-        Column(modifier = Modifier.padding(12.dp)) {
-            Image(painter = painterResource(id = step.imageRes), contentDescription = step.title,
-                modifier  = Modifier.fillMaxWidth().height(180.dp))
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = step.title, style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(text = step.description, style = MaterialTheme.typography.bodyMedium)
+    Card(modifier  =  modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
+        Column(modifier  =   Modifier.padding(12.dp)) {
+            Image(painter   =   painterResource(id = step.imageRes), contentDescription = step.title,
+                modifier   =    Modifier.fillMaxWidth().height(180.dp))
+            Spacer(modifier   =   Modifier.height(8.dp))
+            Text(text  =    step.title, style = MaterialTheme.typography.titleMedium)
+            Spacer(modifier   =   Modifier.height(4.dp))
+            Text(text  =  step.description, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

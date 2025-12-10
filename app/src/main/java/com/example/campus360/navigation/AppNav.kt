@@ -27,11 +27,11 @@ fun NavGraph(navController: NavHostController) {
             POIScreen(navController, cat)
         }
         composable("search/{query}", arguments = listOf(navArgument("query"){ type = NavType.StringType })) { back ->
-            val q = back.arguments?.getString("query") ?: ""
+            val q =  back.arguments?.getString("query") ?: ""
             SearchResultsScreen(navController, q)
         }
         composable("room/{roomId}", arguments = listOf(navArgument("roomId"){ type = NavType.StringType })) { back ->
-            val id = back.arguments?.getString("roomId")
+            val id =  back.arguments?.getString("roomId")
             RoomDetailScreen(navController, id)
         }
         composable("route/{routeId}", arguments = listOf(navArgument("routeId"){ type = NavType.StringType })) { back ->

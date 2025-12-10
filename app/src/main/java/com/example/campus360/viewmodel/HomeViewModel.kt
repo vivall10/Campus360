@@ -8,7 +8,7 @@ import com.example.campus360.data.CampusRepository
 import com.example.campus360.model.Room
 
 class HomeViewModel : ViewModel() {
-    var query by mutableStateOf("")
+    var query by mutableStateOf( "")
         private set
 
     var results by mutableStateOf(listOf<Room>())
