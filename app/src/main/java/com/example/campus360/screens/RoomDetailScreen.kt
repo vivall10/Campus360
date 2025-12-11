@@ -21,32 +21,32 @@ fun RoomDetailScreen(navController: NavController, roomId: String?, vm: RoomView
     val room = vm.room
     val isSaved = vm.isSaved
 
-    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-            IconButton(onClick =  { navController.navigateUp() }) {
+    Column(modifier   =   Modifier.fillMaxSize().padding(12.dp)) {
+        Row(modifier  =   Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
+            IconButton(onClick  =   { navController.navigateUp() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
-            Spacer(modifier  = Modifier.width(8.dp))
+            Spacer(modifier   =  Modifier.width(8.dp))
             Text(room?.name ?: "Room", style = MaterialTheme.typography.headlineSmall)
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier  =  Modifier.height(12.dp))
         if (room == null) {
             Text("Room not found")
             return@Column
         }
 
-        Image(painter = painterResource(id = room.imageRes), contentDescription = room.name,
+        Image(painter  =  painterResource(id  =  room.imageRes), contentDescription = room.name,
             modifier = Modifier.fillMaxWidth().height(200.dp))
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier  =  Modifier.height(8.dp))
         Text(room.description)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier  =  Modifier.height(12.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { navController.navigate("route/${if (room.id == "J1620") "j1620" else "cafeteria"}") }) {
+        Row(horizontalArrangement  =  Arrangement.spacedBy(8.dp)) {
+            Button(onClick  =  { navController.navigate("route/${if (room.id == "J1620") "j1620" else "cafeteria"}") }) {
                 Text("Show route")
             }
-            OutlinedButton(onClick = { vm.toggleSave() }) {
+            OutlinedButton(onClick  =  { vm.toggleSave() }) {
                 Text(if (isSaved) "Unsave" else "Save")
             }
         }

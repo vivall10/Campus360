@@ -4,7 +4,7 @@ import androidx.annotation.DrawableRes
 
 data class Room(
     val id: String,
-    val building: String,
+    val building:  String,
     val floor: Int,
     val name: String,
     val description: String,
