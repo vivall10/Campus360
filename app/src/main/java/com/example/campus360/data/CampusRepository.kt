@@ -66,7 +66,7 @@ object CampusRepository {
     }
 
     private fun getRouteToCafeteria(): List<RouteStep> = listOf(
-        RouteStep( "C Block", "Begin from the main C Block entrance.", R.drawable.c_block),
+        RouteStep(  "C Block", "Begin from the main C Block entrance.", R.drawable.c_block),
         RouteStep("C Block side street", "Walk along the C Block side street.", R.drawable.c_block_side_street),
         RouteStep("C Block entry point", "Continue to the C Block entry point.", R.drawable.c_block_to_entry_point),
         RouteStep("Enter J Block", "Go inside J Block building.", R.drawable.j_block),
