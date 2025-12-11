@@ -21,7 +21,7 @@ fun NavGraph(navController: NavHostController) {
         composable("splash") { SplashScreen(navController) }
         composable("home") { HomeScreen(navController) }
         composable("settings") { SettingsScreen(navController) }
-        composable("saved") { SavedRoomsScreen(navController) }
+        composable( "saved") { SavedRoomsScreen(navController) }
         composable("poi/{category}", arguments = listOf(navArgument("category"){ type = NavType.StringType })) { back ->
             val cat = back.arguments?.getString("category")
             POIScreen(navController, cat)
