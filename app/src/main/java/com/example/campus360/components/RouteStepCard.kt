@@ -20,7 +20,7 @@ fun RouteStepCard(step: RouteStep, modifier: Modifier = Modifier) {
                 modifier   =    Modifier.fillMaxWidth().height(200.dp))
             Spacer(modifier   =   Modifier.height(8.dp))
             Text(text  =    step.title, style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier   =   Modifier.height(6.dp))
+            Spacer(modifier   =   Modifier.height(7.dp))
             Text(text  =  step.description, style = MaterialTheme.typography.bodyMedium)
         }
     }
