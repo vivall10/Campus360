@@ -20,27 +20,27 @@ import com.example.campus360.viewmodel.RoomViewModel
 
 @Composable
 fun SavedRoomsScreen(navController: NavController, vm: RoomViewModel = viewModel()) {
-    val saved = vm.getSavedRooms()
-    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
+    val saved  =  vm.getSavedRooms()
+    Column(modifier   =  Modifier.fillMaxSize().padding(12.dp)) {
+        Row(modifier  =  Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
             IconButton(onClick = { navController.navigateUp() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
             Text("Saved Rooms", style = androidx.compose.material3.MaterialTheme.typography.headlineSmall)
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier  =   Modifier.height(12.dp))
         if (saved.isEmpty()) {
-            Text("No saved rooms yet.")
+            Text( "No saved rooms yet.")
             return@Column
         }
         LazyColumn {
             items(saved) { room ->
                 ListItem(
-                    headlineContent = { Text(room.name) },
-                    supportingContent = { Text("${room.building} • Floor ${room.floor}") },
+                    headlineContent =   {    Text(room.name) },
+                    supportingContent   = {   Text("${room.building} • Floor ${room.floor}") },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 4.dp)
+                        .padding(vertical   =   4.dp)
                         .clickable { navController.navigate("room/${room.id}") }
                 )
                 HorizontalDivider()

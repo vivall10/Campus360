@@ -29,20 +29,20 @@ fun SettingsScreen(navController: NavController, vm: SettingsViewModel = viewMod
         Spacer(modifier = Modifier.height(12.dp))
 
         Text("Language", style = MaterialTheme.typography.titleMedium)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier   =   Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { vm.updateLanguage("en") }) { Text("English ${if (vm.language == "en") "✓" else ""}") }
-            Button(onClick = { vm.updateLanguage("sv") }) { Text("Swedish ${if (vm.language == "sv") "✓" else ""}") }
+            Button(onClick  =  { vm.updateLanguage("en") }) { Text("English ${if (vm.language == "en") "✓" else ""}") }
+            Button(onClick  =  { vm.updateLanguage("sv") }) { Text("Swedish ${if (vm.language == "sv") "✓" else ""}") }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier =   Modifier.height(16.dp))
 
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+        Row(modifier   = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text("Prefer accessible routes")
             Switch(checked = vm.preferAccessibleRoutes, onCheckedChange = { vm.toggleAccessibility() })
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier    = Modifier.height(16.dp))
 
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Text("Dark mode")
@@ -52,7 +52,7 @@ fun SettingsScreen(navController: NavController, vm: SettingsViewModel = viewMod
         Spacer(modifier = Modifier.height(20.dp))
 
         Text("About", style = MaterialTheme.typography.titleMedium)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier   =    Modifier.height(8.dp))
         Text("Campus360 version 1.0 \nDeveloper: You")
     }
 }

@@ -21,7 +21,7 @@ import com.example.campus360.viewmodel.SettingsViewModel
 fun RouteScreen(
     navController: NavController,
     routeId: String?,
-    routeVm: RouteViewModel = viewModel(),
+    routeVm: RouteViewModel =  viewModel(),
     settingsVm: SettingsViewModel = viewModel()   // ✅ FIXED HERE
 ) {
     LaunchedEffect(routeId, settingsVm.preferAccessibleRoutes) {
@@ -89,7 +89,7 @@ fun RouteScreen(
                             modifier = Modifier.padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("${idx + 1}.", modifier = Modifier.width(30.dp))
+                            Text( "${idx + 1}.", modifier = Modifier.width(30.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(step.title, style = MaterialTheme.typography.bodyLarge)
                                 Spacer(modifier = Modifier.height(2.dp))
