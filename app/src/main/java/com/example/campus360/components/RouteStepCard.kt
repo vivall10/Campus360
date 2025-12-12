@@ -16,12 +16,12 @@ import com.example.campus360.model.RouteStep
 fun RouteStepCard(step: RouteStep, modifier: Modifier = Modifier) {
     Card(modifier  =   modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
         Column(modifier  =    Modifier.padding(12.dp)) {
-            Image(painter   =   painterResource(id = step.imageRes), contentDescription = step.title,
-                modifier   =    Modifier.fillMaxWidth().height(200.dp))
-            Spacer(modifier   =   Modifier.height(8.dp))
-            Text(text  =    step.title, style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier   =   Modifier.height(7.dp))
-            Text(text  =  step.description, style = MaterialTheme.typography.bodyMedium)
+            Image(painter = painterResource(id = step.imageRes), contentDescription = step.title,
+                modifier = Modifier.fillMaxWidth().height(200.dp))
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(text = step.title, style = MaterialTheme.typography.titleMedium)
+            Spacer(modifier = Modifier.height(7.dp))
+            Text(text = step.description, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
