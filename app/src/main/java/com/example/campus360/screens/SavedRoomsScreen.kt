@@ -26,7 +26,7 @@ fun SavedRoomsScreen(navController: NavController, vm: RoomViewModel = viewModel
             IconButton(onClick = { navController.navigateUp() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
-            Text( "Saved Rooms", style = androidx.compose.material3.MaterialTheme.typography.headlineSmall)
+            Text("Saved Rooms", style = androidx.compose.material3.MaterialTheme.typography.headlineSmall)
         }
         Spacer(modifier  =   Modifier.height(12.dp))
         if (saved.isEmpty()) {
