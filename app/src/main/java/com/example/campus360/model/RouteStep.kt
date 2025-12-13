@@ -5,6 +5,6 @@ import androidx.annotation.DrawableRes
 data class RouteStep(
     val title: String,
     val description: String,
-    @param: DrawableRes
+    @param:DrawableRes
     val imageRes: Int
 )

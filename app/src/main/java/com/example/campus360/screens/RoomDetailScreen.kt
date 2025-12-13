@@ -26,7 +26,7 @@ fun RoomDetailScreen(navController: NavController, roomId: String?, vm: RoomView
             IconButton(onClick  =   { navController.navigateUp() }) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
             }
-            Spacer(modifier   =  Modifier.width(8.dp))
+            Spacer(modifier  =  Modifier.width(8.dp))
             Text(room?.name ?: "Room", style = MaterialTheme.typography.headlineSmall)
         }
 
@@ -42,7 +42,7 @@ fun RoomDetailScreen(navController: NavController, roomId: String?, vm: RoomView
         Text(room.description)
         Spacer(modifier  =  Modifier.height(12.dp))
 
-        Row(horizontalArrangement  =  Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement  =   Arrangement.spacedBy(8.dp)) {
             Button(onClick  =  { navController.navigate("route/${if (room.id == "J1620") "j1620" else "cafeteria"}") }) {
                 Text("Show route")
             }
