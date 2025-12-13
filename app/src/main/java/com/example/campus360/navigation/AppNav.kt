@@ -17,7 +17,7 @@ fun AppNav() {
 
 @Composable
 fun NavGraph(navController: NavHostController) {
-    NavHost(navController = navController, startDestination = "splash") {
+    NavHost(navController  = navController, startDestination = "splash") {
         composable("splash") { SplashScreen(navController) }
         composable("home") { HomeScreen(navController) }
         composable("settings") { SettingsScreen(navController) }
