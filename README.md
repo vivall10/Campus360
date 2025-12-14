@@ -38,21 +38,21 @@ Use
 [ ] for not implemented
 [x] for implemented.
 
-[ ] US1
+[X] US1
 
-[ ] US2
+[X] US2
 
-[ ] US3
+[X] US3
 
-[ ] US4
+[X] US4
 
-[ ] US5
+[X] US5
 
-[ ] US6
+[X] US6
 
 [ ] US7
 
-[ ] US8
+[X] US8
 
 ## How to Use
 
