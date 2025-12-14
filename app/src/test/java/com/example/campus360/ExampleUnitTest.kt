@@ -1,17 +1,24 @@
 package com.example.campus360
 
 import org.junit.Test
-
 import org.junit.Assert.*
+import com.example.campus360.model.Room
 
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
-class ExampleUnitTest {
+class RoomSearchTest {
+
     @Test
-    fun additionTest_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun searchRoom_byName_returnsCorrectRoom() {
+        // Arrange
+        val rooms = listOf(
+            Room("1", "J Block", 1, "J1620", "Lecture Room", true, 0),
+            Room("2", "C Block", 0, "Cafeteria", "Food Area", true, 0)
+        )
+
+        // Act
+        val result = rooms.filter { it.name.contains("J1620", ignoreCase = true) }
+
+        // Assert
+        assertEquals(1, result.size)
+        assertEquals("J1620", result.first().name)
     }
 }
