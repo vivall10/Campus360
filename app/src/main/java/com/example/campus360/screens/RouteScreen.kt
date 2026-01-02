@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -21,54 +22,93 @@ import com.example.campus360.viewmodel.SettingsViewModel
 fun RouteScreen(
     navController: NavController,
     routeId: String?,
-    routeVm: RouteViewModel =  viewModel(),
-    settingsVm: SettingsViewModel = viewModel()   // ✅ FIXED HERE
+    routeVm: RouteViewModel = viewModel(),
+    settingsVm: SettingsViewModel = viewModel()
 ) {
+    // ✅ Get Android context
+    val context = LocalContext.current
+
     LaunchedEffect(routeId, settingsVm.preferAccessibleRoutes) {
-        routeVm.loadRoute(routeId, settingsVm.preferAccessibleRoutes)
+        routeVm.loadRoute(
+            context = context,
+            routeId = routeId,
+            accessible = settingsVm.preferAccessibleRoutes
+        )
     }
 
     val steps = routeVm.steps
-    val currentIndex  = routeVm.currentIndex
+    val currentIndex = routeVm.currentIndex
     val currentStep = routeVm.currentStep()
 
-    Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(12.dp)
+    ) {
 
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        // Top bar
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             IconButton(onClick = { navController.navigateUp() }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back"
+                )
             }
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Route: ${routeId ?: ""}", style = MaterialTheme.typography.headlineSmall)
+            Text(
+                text = "Route: ${routeId ?: ""}",
+                style = MaterialTheme.typography.headlineSmall
+            )
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        // No route
         if (steps.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
                 Text("No route found")
             }
             return@Column
         }
 
+        // Current step card
         currentStep?.let {
-            RouteStepCard(step = it, modifier = Modifier.fillMaxWidth())
+            RouteStepCard(
+                step = it,
+                modifier = Modifier.fillMaxWidth()
+            )
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        // Navigation buttons
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = { routeVm.prev() }, enabled = currentIndex > 0) { Text("Prev") }
+            Button(
+                onClick = { routeVm.prev() },
+                enabled = currentIndex > 0
+            ) { Text("Prev") }
+
             Text("${currentIndex + 1} / ${steps.size}")
-            Button(onClick = { routeVm.next() }, enabled = currentIndex < steps.lastIndex) { Text("Next") }
+
+            Button(
+                onClick = { routeVm.next() },
+                enabled = currentIndex < steps.lastIndex
+            ) { Text("Next") }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        // All steps list
         Text("All steps", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -89,7 +129,10 @@ fun RouteScreen(
                             modifier = Modifier.padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text( "${idx + 1}.", modifier = Modifier.width(30.dp))
+                            Text(
+                                text = "${idx + 1}.",
+                                modifier = Modifier.width(30.dp)
+                            )
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(step.title, style = MaterialTheme.typography.bodyLarge)
                                 Spacer(modifier = Modifier.height(2.dp))

@@ -9,18 +9,25 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.campus360.data.CampusRepository
 
 @Composable
 fun SearchResultsScreen(navController: NavController, query: String) {
-    val results = CampusRepository.searchRooms(query)
+    val context = LocalContext.current
+    val results = CampusRepository.searchRooms(context, query) // Pass context
+
     Column(modifier = Modifier.fillMaxSize().padding(12.dp)) {
         if (results.isEmpty()) {
-            Text("No matches for \"$query\". Try J1620 or J block.", modifier = Modifier.padding(12.dp))
+            Text(
+                "No matches for \"$query\". Try J1620 or J block.",
+                modifier = Modifier.padding(12.dp)
+            )
             return@Column
         }
+
         LazyColumn {
             items(results) { room ->
                 ListItem(

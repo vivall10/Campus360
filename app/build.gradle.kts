@@ -55,6 +55,22 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
+    // Unit testing dependencies
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("androidx.test:core:1.5.0")
+    testImplementation("androidx.test.ext:junit:1.1.5")
+    testImplementation("junit:junit:4.13.2")
+
+    testImplementation("androidx.test:core:1.5.0")
+    testImplementation("org.jetbrains.kotlin:kotlin-test:1.9.0")
+// Kotlin test assertions
+    testImplementation("io.mockk:mockk:1.13.7")
+// MockK for mocking objects
+// Compose / LiveData state testing
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+// Optional: for coroutine or Compose testing
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    testImplementation("androidx.compose.ui:ui-test-junit4:1.5.0")
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.navigation.compose)

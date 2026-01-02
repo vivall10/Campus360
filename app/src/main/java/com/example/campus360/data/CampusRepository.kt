@@ -1,96 +1,157 @@
 package com.example.campus360.data
 
+import android.content.Context
 import com.example.campus360.R
 import com.example.campus360.model.POI
 import com.example.campus360.model.Room
+import com.example.campus360.model.RoomType
 import com.example.campus360.model.RouteStep
 
 object CampusRepository {
 
-    // Rooms
-    private val rooms = listOf(
-        Room(
-            id = "J1620",
-            building = "J Block",
-            floor = 1,
-            name = "J1620",
-            description = "Lecture hall J1620. Follow internal corridors in J block.",
-            isAccessible = true,
-            imageRes = R.drawable.j1620_room
-        ),
-        Room(
-            id = "C101",
-            building = "C Block",
-            floor = 1,
-            name = "C101",
-            description = "Example room in C Block.",
-            isAccessible = false,
-            imageRes = R.drawable.c_block
-        )
-        // add more rooms as needed
-    )
+    // ---------------------- ROOMS ----------------------
+    fun getRooms(context: Context): List<Room> {
+        val placeholder = R.drawable.placeholder
+        val placeholderDesc = "Description not available"
 
-    fun searchRooms(query: String): List<Room> {
+        return listOf(
+            // ---------- Lecture Rooms ----------
+            Room("J1620", "J Block", 1, "J1620", context.getString(R.string.room_j1620_desc), true, RoomType.LECTURE, R.drawable.j1620_room),
+            Room("J1630", "J Block", 1, "J1630", placeholderDesc, true, RoomType.LECTURE, placeholder),
+            Room("J1640", "J Block", 1, "J1640", placeholderDesc, true, RoomType.LECTURE, placeholder),
+            Room("J1650", "J Block", 1, "J1650", placeholderDesc, true, RoomType.LECTURE, placeholder),
+            Room("J1660", "J Block", 1, "J1660", placeholderDesc, true, RoomType.LECTURE, placeholder),
+
+            // ---------- Meeting Rooms ----------
+            Room("J1329", "J Block", 1, "J1329", placeholderDesc, false, RoomType.MEETING, placeholder),
+            Room("J1372", "J Block", 1, "J1372", placeholderDesc, false, RoomType.MEETING, placeholder),
+            Room("J1638", "J Block", 1, "J1638", placeholderDesc, true, RoomType.MEETING, placeholder),
+
+            // ---------- Lab Rooms ----------
+            Room("H320", "H Block", 3, "H320", placeholderDesc, true, RoomType.LAB, placeholder),
+            Room("H321", "H Block", 3, "H321", placeholderDesc, true, RoomType.LAB, placeholder),
+            Room("A230", "A Block", 2, "A230", placeholderDesc, true, RoomType.LAB, placeholder),
+            Room("J320", "J Block", 3, "J320", placeholderDesc, true, RoomType.LAB, placeholder),
+
+            // ---------- Existing Room ----------
+            Room("C101", "C Block", 1, "C101", context.getString(R.string.room_c101_desc), false, RoomType.MEETING, R.drawable.c_block)
+        )
+    }
+
+    fun searchRooms(context: Context, query: String, type: RoomType? = null): List<Room> {
+        val rooms = getRooms(context)
         val q = query.trim().lowercase()
         if (q.isEmpty()) return emptyList()
-        return rooms.filter {
-            it.id.lowercase().contains(q) ||
-                    it.name.lowercase().contains(q) ||
-                    it.description.lowercase().contains(q) ||
-                    it.building.lowercase().contains(q)
+
+        return rooms.filter { room ->
+            val matchesQuery =
+                room.id.lowercase().contains(q) ||
+                        room.name.lowercase().contains(q) ||
+                        room.description.lowercase().contains(q) ||
+                        room.building.lowercase().contains(q)
+
+            val matchesType = type == null || room.type == type
+            matchesQuery && matchesType
         }
     }
 
-    fun getRoomById(id: String): Room? = rooms.find { it.id == id }
-
-    // POIs
-    private val pois = listOf(
-        POI("cafeteria", "Main Cafeteria", "Cafeteria", "Central student cafeteria", "08:00 - 15:00", "Busy at lunch"),
-        POI("library", "Main Library", "Library", "Campus library with study areas", "08:00 - 22:00", "Quiet midday"),
-        POI("study_room", "Study Room A", "Meeting Room", "Small group study room", null, "Moderate")
-    )
-
-    fun listPOIs(category: String? = null): List<POI> {
-        return if (category.isNullOrBlank()) pois else pois.filter { it.category.equals(category, ignoreCase = true) }
+    fun getRoomById(context: Context, id: String): Room? {
+        return getRooms(context).find { it.id.equals(id, ignoreCase = true) }
     }
 
+    // ---------------------- POIs ----------------------
+    fun listPOIs(context: Context, category: String? = null): List<POI> {
+        val allPOIs = listOf(
+            POI("cafeteria",
+                context.getString(R.string.poi_cafeteria_title),
+                context.getString(R.string.poi_cafeteria_type),
+                context.getString(R.string.poi_cafeteria_description),
+                context.getString(R.string.poi_cafeteria_hours),
+                context.getString(R.string.poi_cafeteria_notes)
+            ),
+            POI("library",
+                context.getString(R.string.poi_library_title),
+                context.getString(R.string.poi_library_type),
+                context.getString(R.string.poi_library_description),
+                context.getString(R.string.poi_library_hours),
+                context.getString(R.string.poi_library_notes)
+            ),
+            POI("study_room",
+                context.getString(R.string.poi_study_room_title),
+                context.getString(R.string.poi_study_room_type),
+                context.getString(R.string.poi_study_room_description),
+                context.getString(R.string.poi_study_room_hours),
+                context.getString(R.string.poi_study_room_notes)
+            )
+        )
 
-    fun getRoute(routeId: String, accessible: Boolean = false): List<RouteStep> {
-        // Note: accessible parameter can be used to return alternate steps if implemented
-        return when(routeId) {
-            "cafeteria" -> getRouteToCafeteria()
-            "j1620" -> getRouteToJ1620()
-            "library" -> getRouteToLibrary()
+        return if (category.isNullOrBlank()) {
+            allPOIs
+        } else {
+            allPOIs.filter { it.category.equals(category, ignoreCase = true) }
+        }
+    }
+
+    // ---------------------- ROUTES ----------------------
+    fun getRoute(context: Context, routeId: String, accessible: Boolean = false): List<RouteStep> =
+        when (routeId.lowercase()) {
+            "cafeteria" -> getRouteToCafeteria(context)
+            "j1620" -> getRouteToJ1620(context)
+            "library" -> getRouteToLibrary(context)
+            "j1630" -> getRouteToRoom(context, "J1630")
+            "j1640" -> getRouteToRoom(context, "J1640")
+            "j1650" -> getRouteToRoom(context, "J1650")
+            "j1660" -> getRouteToRoom(context, "J1660")
+            "j1329" -> getRouteToRoom(context, "J1329")
+            "j1372" -> getRouteToRoom(context, "J1372")
+            "j1638" -> getRouteToRoom(context, "J1638")
+            "h320" -> getRouteToRoom(context, "H320")
+            "h321" -> getRouteToRoom(context, "H321")
+            "a230" -> getRouteToRoom(context, "A230")
+            "j320" -> getRouteToRoom(context, "J320")
             else -> emptyList()
         }
+
+    // Generic fake route for new rooms
+    private fun getRouteToRoom(context: Context, roomId: String): List<RouteStep> {
+        val room = getRoomById(context, roomId) ?: return emptyList()
+        return listOf(
+            RouteStep("Start at C Block", "Walk along corridor", R.drawable.c_block),
+            RouteStep("Turn left into hallway", "Continue straight", R.drawable.placeholder),
+            RouteStep("Go up stairs if needed", "Reach your floor", R.drawable.placeholder),
+            RouteStep("Enter ${room.name}", "You have arrived at ${room.name}", R.drawable.placeholder)
+        )
     }
 
-    private fun getRouteToCafeteria(): List<RouteStep> = listOf(
-        RouteStep(  "C Block", "Begin from the main C Block entrance.", R.drawable.c_block),
-        RouteStep("C Block side street", "Walk along the C Block side street.", R.drawable.c_block_side_street),
-        RouteStep("C Block entry point", "Continue to the C Block entry point.", R.drawable.c_block_to_entry_point),
-        RouteStep("Enter J Block", "Go inside J Block building.", R.drawable.j_block),
-        RouteStep("Cafeteria entrance (inside)", "Move to the cafeteria entrance from inside J Block.", R.drawable.cafeteria_entrance_from_inside),
-        RouteStep("Cafeteria", "You have arrived at the cafeteria.", R.drawable.cafeteria)
+    // Existing routes
+    private fun getRouteToCafeteria(context: Context) = listOf(
+        RouteStep("C Block", "Start from C Block", R.drawable.c_block),
+        RouteStep("C Block Side Street", "Walk through side street", R.drawable.c_block_side_street),
+        RouteStep("C Block Entry Point", "Move to entry point", R.drawable.c_block_to_entry_point),
+        RouteStep("J Block", "Enter J Block", R.drawable.j_block),
+        RouteStep("Cafeteria Entrance (Inside)", "Enter from inside", R.drawable.cafeteria_entrance_from_inside),
+        RouteStep("Cafeteria", "You have arrived", R.drawable.cafeteria)
     )
 
-    private fun getRouteToJ1620(): List<RouteStep> = listOf(
-        RouteStep("C Block", "Begin from the main C Block entrance.", R.drawable.c_block),
-        RouteStep("C Block side street", "Walk along the C Block side street.", R.drawable.c_block_side_street),
-        RouteStep("C Block entry point", "Continue to the C Block entry point.", R.drawable.c_block_to_entry_point),
-        RouteStep("Enter J Block", "Go inside J Block building.", R.drawable.j_block),
-        RouteStep("J1620 Room", "Locate room J1620 inside J Block.", R.drawable.j1620_room)
+
+    private fun getRouteToJ1620(context: Context) = listOf(
+        RouteStep("C Block", "Start from C Block", R.drawable.c_block),
+        RouteStep("C Block Side Street", "Walk through side street", R.drawable.c_block_side_street),
+        RouteStep("C Block Entry Point", "Move to entry point", R.drawable.c_block_to_entry_point),
+        RouteStep("J Block", "Enter J Block", R.drawable.j_block),
+        RouteStep("J1620 Room", "You have arrived", R.drawable.j1620_room)
     )
 
-    private fun getRouteToLibrary(): List<RouteStep> = listOf(
-        RouteStep("C Block", "Begin from the main C Block entrance.", R.drawable.c_block),
-        RouteStep("C Block side street", "Walk along the C Block side street.", R.drawable.c_block_side_street),
-        RouteStep("C Block entry point", "Continue to the C Block entry point.", R.drawable.c_block_to_entry_point),
-        RouteStep("Enter J Block", "Go inside J Block building.", R.drawable.j_block),
-        RouteStep("Cafeteria entrance (inside)", "Move toward the cafeteria entrance corridor inside J Block.", R.drawable.cafeteria_entrance_from_inside),
-        RouteStep("Stairs to library", "Use the stairs to go up from cafeteria level to library level.", R.drawable.downfloor_to_up_stairs_library),
-        RouteStep("Library - first floor", "Walk along the first floor corridor of the library.", R.drawable.library_first_floor),
-        RouteStep("Before side way", "Proceed before the library sideway.", R.drawable.library_before_side_way),
-        RouteStep("Library entrance 1st floor", "You have reached the library entrance.", R.drawable.library_entrance1st_floor)
+    private fun getRouteToLibrary(context: Context) = listOf(
+        RouteStep("C Block", "Start from C Block", R.drawable.c_block),
+        RouteStep("C Block Side Street", "Walk through side street", R.drawable.c_block_side_street),
+        RouteStep("C Block Entry Point", "Move to entry point", R.drawable.c_block_to_entry_point),
+        RouteStep("J Block", "Enter J Block", R.drawable.j_block),
+        RouteStep("Cafeteria Entrance (Inside)", "Go through cafeteria", R.drawable.cafeteria_entrance_from_inside),
+        RouteStep("Library Stairs", "Down floor then up stairs", R.drawable.downfloor_to_up_stairs_library),
+        RouteStep("Library First Floor", "Reach first floor", R.drawable.library_first_floor),
+        RouteStep("Library Side Way", "Before side way", R.drawable.library_before_side_way),
+        RouteStep("Library Entrance (1st Floor)", "You have arrived", R.drawable.library_entrance1st_floor)
     )
+
 }
