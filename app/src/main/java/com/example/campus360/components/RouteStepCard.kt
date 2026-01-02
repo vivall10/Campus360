@@ -14,7 +14,7 @@ import com.example.campus360.model.RouteStep
 
 @Composable
 fun RouteStepCard(step: RouteStep, modifier: Modifier = Modifier) {
-    Card(modifier  =   modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
+    Card(modifier  =    modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
         Column(modifier  =    Modifier.padding(12.dp)) {
             Image(painter = painterResource(id = step.imageRes), contentDescription = step.title,
                 modifier = Modifier.fillMaxWidth().height(200.dp))
