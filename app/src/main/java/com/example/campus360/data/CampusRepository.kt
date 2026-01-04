@@ -9,20 +9,19 @@ import com.example.campus360.model.RouteStep
 
 object CampusRepository {
 
-    // ---------------------- ROOMS ----------------------
     fun getRooms(context: Context): List<Room> {
         val placeholder = R.drawable.placeholder
         val placeholderDesc = context.getString(R.string.desc_not_available)
 
         return listOf(
-            // ---------- Lecture Rooms ----------
+
             Room("J1620", "J Block", 1, "J1620", context.getString(R.string.room_j1620_desc), true, RoomType.LECTURE, R.drawable.j1620_room),
             Room("J1630", "J Block", 1, "J1630", placeholderDesc, true, RoomType.LECTURE, placeholder),
             Room("J1640", "J Block", 1, "J1640", placeholderDesc, true, RoomType.LECTURE, placeholder),
             Room("J1650", "J Block", 1, "J1650", placeholderDesc, true, RoomType.LECTURE, placeholder),
             Room("J1660", "J Block", 1, "J1660", placeholderDesc, true, RoomType.LECTURE, placeholder),
 
-            // ---------- Meeting Rooms ----------
+
             Room("J1329", "J Block", 1, "J1329", placeholderDesc, false, RoomType.MEETING, placeholder),
             Room("J1372", "J Block", 1, "J1372", placeholderDesc, false, RoomType.MEETING, placeholder),
             Room("J1638", "J Block", 1, "J1638", placeholderDesc, true, RoomType.MEETING, placeholder),
@@ -112,7 +111,7 @@ object CampusRepository {
             else -> emptyList()
         }
 
-    // Generic fake route for new rooms
+
     private fun getRouteToRoom(context: Context, roomId: String): List<RouteStep> {
         val room = getRoomById(context, roomId) ?: return emptyList()
 
