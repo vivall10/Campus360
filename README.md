@@ -14,7 +14,7 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## Architecture Overview
 
-![Alt Text](https://github.com/bth-dipt-pa1469/h25-team06-campus360/blob/main/mad%20diagram.jpg)
+![Alt Text](https://github.com/bth-dipt-pa1469/h25-team06-campus360/blob/main/mad%20diagram.png)
 
 
 ## User Stories
@@ -50,7 +50,7 @@ Use
 
 [X] US6
 
-[ ] US7
+[X] US7
 
 [X] US8
 
