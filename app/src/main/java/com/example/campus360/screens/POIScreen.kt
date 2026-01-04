@@ -19,7 +19,7 @@ fun POIScreen(
     category: String?,
     vm: POIViewModel = viewModel()
 ) {
-    // Load POIs for the category
+
     LaunchedEffect(category) { vm.load(category ?: "All") }
 
     Column(
@@ -27,7 +27,7 @@ fun POIScreen(
             .fillMaxSize()
             .padding(12.dp)
     ) {
-        // Screen title
+
         Text(
             text = category ?: "Points of Interest",
             style = androidx.compose.material3.MaterialTheme.typography.titleMedium
@@ -46,7 +46,7 @@ fun POIScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
-                            // Optional: navigate to POI detail screen in future
+
                         }
                 )
                 HorizontalDivider()

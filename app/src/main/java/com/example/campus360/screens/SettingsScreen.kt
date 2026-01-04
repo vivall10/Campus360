@@ -52,7 +52,7 @@ fun SettingsScreen(
                 .padding(20.dp)
         ) {
 
-            // ---------- Language ----------
+
             Text(
                 text = stringResource(id = R.string.language),
                 style = MaterialTheme.typography.titleMedium
@@ -78,7 +78,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // ---------- Accessibility ----------
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(id = R.string.accessible_routes))
                 Spacer(modifier = Modifier.width(8.dp))
@@ -90,7 +90,7 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // ---------- Dark Mode ----------
+
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(id = R.string.dark_mode))
                 Spacer(modifier = Modifier.width(8.dp))

@@ -36,7 +36,7 @@ fun RoomDetailScreen(
             .padding(12.dp)
     ) {
 
-        // Top bar
+
         Row(
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -60,7 +60,7 @@ fun RoomDetailScreen(
             return@Column
         }
 
-        // Room image
+
         if (room.imageRes != 0) {
             Image(
                 painter = painterResource(room.imageRes),
@@ -79,7 +79,7 @@ fun RoomDetailScreen(
 
             Button(
                 onClick = {
-                    // ✅ ID passed directly (no hard coding)
+
                     navController.navigate("route/${room.id}")
                 }
             ) {

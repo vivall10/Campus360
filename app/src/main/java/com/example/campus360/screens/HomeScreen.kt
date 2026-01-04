@@ -30,7 +30,7 @@ fun HomeScreen(
             .fillMaxSize()
     ) {
 
-        // ---------- HEADER ----------
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
@@ -45,7 +45,7 @@ fun HomeScreen(
                     )
                 }
 
-                // SMALL BTH ICON
+
                 Image(
                     painter = painterResource(id = R.drawable.bth),
                     contentDescription = stringResource(R.string.bth_building),
@@ -62,7 +62,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // ---------- SEARCH ----------
+
         SearchBar(
             query = vm.query,
             onQueryChange = { vm.updateQuery(it) },
@@ -71,7 +71,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // ---------- FILTERS ----------
+
         Text(stringResource(R.string.filter_room_type), style = MaterialTheme.typography.titleSmall)
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -129,7 +129,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // ---------- ROUTE PLANNER ----------
+
         Text("Enter start and end points:", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -168,7 +168,7 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // ---------- QUICK ROUTES ----------
+
         Text(stringResource(R.string.quick_routes), style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -195,7 +195,7 @@ fun HomeScreen(
             }
         }
 
-        // ---------- POI BUTTONS ----------
+
         Spacer(modifier = Modifier.height(24.dp))
         Text("Points of Interest", style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(10.dp))

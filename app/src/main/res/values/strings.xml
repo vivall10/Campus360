@@ -67,12 +67,9 @@
     <string name="bth_building">bth_building</string>
     <string name="desc_not_available">Description not available</string>
 
-    <!-- Route navigation -->
     <string name="prev">Prev</string>
     <string name="next">Next</string>
     <string name="all_steps">All steps</string>
-
-    <!-- Route Steps - Descriptions -->
     <string name="desc_start_c_block">Start from C Block</string>
     <string name="desc_walk_side_street">Walk along the side street</string>
     <string name="desc_move_entry">Move to the entry point</string>

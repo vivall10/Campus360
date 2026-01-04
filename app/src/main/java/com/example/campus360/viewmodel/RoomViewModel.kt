@@ -10,14 +10,14 @@ import com.example.campus360.model.Room
 
 class RoomViewModel : ViewModel() {
 
-    // Currently viewed room
+
     var room: Room? by mutableStateOf(null)
         private set
 
-    // In-memory saved room IDs
+
     private val savedIds = mutableSetOf<String>()
 
-    // Save state
+
     var isSaved by mutableStateOf(false)
         private set
 

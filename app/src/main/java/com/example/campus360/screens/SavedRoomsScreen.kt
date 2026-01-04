@@ -20,10 +20,10 @@ fun SavedRoomsScreen(
     navController: NavController,
     vm: RoomViewModel = viewModel()
 ) {
-    // ✅ Get Android context
+
     val context = LocalContext.current
 
-    // ✅ Pass context to ViewModel
+
     val saved = vm.getSavedRooms(context)
 
     Column(
