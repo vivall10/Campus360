@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">Campus360</string>
+
+    <string name="language">Språk</string>
+    <string name="accessible_routes">Tillgängliga rutter</string>
+    <string name="dark_mode">Mörkt läge</string>
+
+    <string name="from">Från</string>
+    <string name="to">Till</string>
+    <string name="find_route">Hitta rutt</string>
+    <string name="saved_rooms">Sparade rum</string>
+
+    <string name="quick_routes">Snabbvägar</string>
+    <string name="to_cafeteria">Till Cafeteria</string>
+    <string name="to_j1620">Till J1620</string>
+    <string name="to_library">Till Bibliotek</string>
+    <string name="filter_room_type">Filtrera efter rumstyp</string>
+    <string name="filter_all">Alla</string>
+    <string name="filter_lecture">Föreläsning</string>
+    <string name="filter_meeting">Möte</string>
+    <string name="filter_lab">Laboratorium</string>
+    <string name="search_results">Sökresultat</string>
+
+    <string name="poi_cafeteria_title">Huvudcafeteria</string>
+    <string name="poi_cafeteria_type">Cafeteria</string>
+    <string name="poi_cafeteria_description">Central studentcafeteria</string>
+    <string name="poi_cafeteria_hours">08:00 - 15:00</string>
+    <string name="poi_cafeteria_notes">Mycket folk vid lunch</string>
+
+    <string name="poi_library_title">Huvudbiblioteket</string>
+    <string name="poi_library_type">Bibliotek</string>
+    <string name="poi_library_description">Campusbibliotek med studieplatser</string>
+    <string name="poi_library_hours">08:00 - 22:00</string>
+    <string name="poi_library_notes">Tyst mitt på dagen</string>
+
+    <string name="poi_study_room_title">Studierum A</string>
+    <string name="poi_study_room_type">Mötesrum</string>
+    <string name="poi_study_room_description">Litet gruppstudierum</string>
+    <string name="poi_study_room_hours"></string>
+    <string name="poi_study_room_notes">Måttlig</string>
+
+    <string name="settings">Inställningar</string>
+
+
+    <string name="room_j1620_desc">Föreläsningssal J1620. Följ interna korridorer i J-blocket.</string>
+    <string name="room_c101_desc">Mötesrum i C-blocket.</string>
+    <string name="bth_building">BTH Byggnad</string>
+
+    <string name="step_c_block">C-blocket</string>
+    <string name="step_c_block_side_street">Sidogata vid C-blocket</string>
+    <string name="step_c_block_entry">C-blockets ingång</string>
+    <string name="step_j_block">J-blocket</string>
+    <string name="step_cafeteria_entrance_inside">Cafeterians ingång (innefrån)</string>
+    <string name="step_cafeteria">Cafeterian</string>
+    <string name="step_j1620_room">Rum J1620</string>
+    <string name="step_library_stairs">Trappan till biblioteket</string>
+    <string name="step_library_first_floor">Bibliotekets första våning</string>
+    <string name="step_library_sideway">Bibliotekets sidogång</string>
+    <string name="step_library_entrance">Bibliotekets ingång (1:a våningen)</string>
+    <string name="step_turn_left_hallway">Sväng vänster in i korridoren</string>
+    <string name="step_go_up_stairs">Gå upp för trappan om det behövs</string>
+    <string name="step_enter_room">Gå in i rummet</string>
+    <string name="desc_not_available">Beskrivning saknas</string>
+
+    <string name="prev">Föregående</string>
+    <string name="next">Nästa</string>
+    <string name="all_steps">Alla steg</string>
+
+    <string name="desc_start_c_block">Börja från C-blocket</string>
+    <string name="desc_walk_side_street">Gå längs sidogatan</string>
+    <string name="desc_move_entry">Fortsätt till ingången</string>
+    <string name="desc_enter_j_block">Gå in i J-blocket</string>
+    <string name="desc_enter_inside">Gå in från insidan</string>
+    <string name="desc_arrived">Du har kommit fram</string>
+    <string name="desc_continue_straight">Fortsätt rakt fram</string>
+    <string name="desc_reach_floor">Kom till din våning</string>
+    <string name="desc_exit_room_to_block">Gå ut från rummet och gå till byggnaden</string>
+    <string name="desc_down_up_stairs_library">Gå ner en våning och sedan upp för trappan</string>
+    <string name="desc_before_sideway">Fortsätt innan sidogången</string>
+</resources>
