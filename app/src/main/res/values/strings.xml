@@ -13,6 +13,16 @@
     <string name="find_route">Find Route</string>
     <string name="saved_rooms">Saved Rooms</string>
 
+    <string name="quick_routes">Quick Routes</string>
+    <string name="to_cafeteria">To Cafeteria</string>
+    <string name="to_j1620">To J1620</string>
+    <string name="to_library">To Library</string>
+    <string name="filter_room_type">Filter by Room Type</string>
+    <string name="filter_all">All</string>
+    <string name="filter_lecture">Lecture</string>
+    <string name="filter_meeting">Meeting</string>
+    <string name="filter_lab">Lab</string>
+    <string name="search_results">Search Results</string>
 
     <!-- POIs -->
     <string name="poi_cafeteria_title">Main Cafeteria</string>
@@ -32,41 +42,46 @@
     <string name="poi_study_room_description">Small group study room</string>
     <string name="poi_study_room_hours"></string>
     <string name="poi_study_room_notes">Moderate</string>
-    <string name="search_results">Search results</string>
-    <!-- Routes -->
-    <string name="route_step_start_c_block">Begin from the main C Block entrance.</string>
-    <string name="route_step_c_block_side_street">Walk along the C Block side street.</string>
-    <string name="route_step_c_block_entry">Continue to the C Block entry point.</string>
-    <string name="route_step_enter_j_block">Go inside J Block building.</string>
-    <string name="route_step_cafeteria_entrance">Move to the cafeteria entrance from inside J Block.</string>
-    <string name="route_step_cafeteria_inside">Proceed to cafeteria inside.</string>
-    <string name="route_step_arrive_cafeteria">You have arrived at the cafeteria.</string>
-    <string name="route_step_locate_j1620">Locate room J1620 inside J Block.</string>
-    <string name="route_step_stairs_library">Use the stairs to go up from cafeteria level to library level.</string>
-    <string name="route_step_library_first_floor">Walk along the first floor corridor of the library.</string>
-    <string name="route_step_before_sideway">Proceed before the library sideway.</string>
-    <string name="route_step_before_sideway_desc">Proceed before the library sideway.</string>
-    <string name="route_step_library_entrance">You have reached the library entrance.</string>
-    <string name="route_step_use_stairs">Use the stairs to go up.</string>
-    <string name="route_step_corridor_first_floor">Walk along the first floor corridor of the library.</string>
-    <string name="route_step_walk_side_street">Walk along the side street.</string>
-<string name="route_step_continue_entry">Continue to the entry point.</string>
-<string name="route_step_inside_j_block">Go inside J Block building.</string>
-    <string name="settings">settings</string>
-    <string name="bth_building">BTH building</string>
-    <string name="filter_room_type">Filter by Room Type</string>
-    <string name="filter_all">All</string>
-    <string name="filter_lecture">Lecture</string>
-    <string name="filter_meeting">Meeting</string>
-    <string name="filter_lab">Lab</string>
 
-    <string name="quick_routes">Quick Routes</string>
-    <string name="to_cafeteria">To Cafeteria</string>
-    <string name="to_j1620">To J1620</string>
-    <string name="to_library">To Library</string>
-    <string name="Lecture">Lecture</string>
+    <string name="settings">Settings</string>
+
     <!-- Rooms -->
-
-    <string name="room_j1620_desc">Lecture hall J1620. Follow internal corridors in J block.</string>
+    <string name="room_j1620_desc">Lecture hall J1620. Follow internal corridors in J Block.</string>
     <string name="room_c101_desc">Meeting room in C Block.</string>
+
+    <!-- Route Steps - Titles -->
+    <string name="step_c_block">C Block</string>
+    <string name="step_c_block_side_street">C Block Side Street</string>
+    <string name="step_c_block_entry">C Block Entry</string>
+    <string name="step_j_block">J Block</string>
+    <string name="step_cafeteria_entrance_inside">Cafeteria Entrance (Inside)</string>
+    <string name="step_cafeteria">Cafeteria</string>
+    <string name="step_j1620_room">Room J1620</string>
+    <string name="step_library_stairs">Library Stairs</string>
+    <string name="step_library_first_floor">Library First Floor</string>
+    <string name="step_library_sideway">Library Sideway</string>
+    <string name="step_library_entrance">Library Entrance (1st Floor)</string>
+    <string name="step_turn_left_hallway">Turn left into the hallway</string>
+    <string name="step_go_up_stairs">Go up the stairs if needed</string>
+    <string name="step_enter_room">Enter the room</string>
+    <string name="bth_building">bth_building</string>
+    <string name="desc_not_available">Description not available</string>
+
+    <!-- Route navigation -->
+    <string name="prev">Prev</string>
+    <string name="next">Next</string>
+    <string name="all_steps">All steps</string>
+
+    <!-- Route Steps - Descriptions -->
+    <string name="desc_start_c_block">Start from C Block</string>
+    <string name="desc_walk_side_street">Walk along the side street</string>
+    <string name="desc_move_entry">Move to the entry point</string>
+    <string name="desc_enter_j_block">Enter J Block</string>
+    <string name="desc_enter_inside">Enter from inside</string>
+    <string name="desc_arrived">You have arrived</string>
+    <string name="desc_continue_straight">Continue straight</string>
+    <string name="desc_reach_floor">Reach your floor</string>
+    <string name="desc_exit_room_to_block">Exit the room and go to the building</string>
+    <string name="desc_down_up_stairs_library">Go down one floor then up the stairs</string>
+    <string name="desc_before_sideway">Proceed before the sideway</string>
 </resources>

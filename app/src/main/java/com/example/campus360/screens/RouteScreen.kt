@@ -17,6 +17,8 @@ import androidx.navigation.NavController
 import com.example.campus360.components.RouteStepCard
 import com.example.campus360.viewmodel.RouteViewModel
 import com.example.campus360.viewmodel.SettingsViewModel
+import androidx.compose.ui.res.stringResource
+import com.example.campus360.R
 
 @Composable
 fun RouteScreen(
@@ -25,7 +27,6 @@ fun RouteScreen(
     routeVm: RouteViewModel = viewModel(),
     settingsVm: SettingsViewModel = viewModel()
 ) {
-    // ✅ Get Android context
     val context = LocalContext.current
 
     LaunchedEffect(routeId, settingsVm.preferAccessibleRoutes) {
@@ -46,7 +47,6 @@ fun RouteScreen(
             .padding(12.dp)
     ) {
 
-        // Top bar
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -66,7 +66,6 @@ fun RouteScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // No route
         if (steps.isEmpty()) {
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -77,7 +76,6 @@ fun RouteScreen(
             return@Column
         }
 
-        // Current step card
         currentStep?.let {
             RouteStepCard(
                 step = it,
@@ -87,29 +85,27 @@ fun RouteScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Navigation buttons
+        //
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(
-                onClick = { routeVm.prev() },
-                enabled = currentIndex > 0
-            ) { Text("Prev") }
+            Button(onClick = { routeVm.prev() }) {
+                Text(text = stringResource(R.string.prev))
+            }
 
             Text("${currentIndex + 1} / ${steps.size}")
 
-            Button(
-                onClick = { routeVm.next() },
-                enabled = currentIndex < steps.lastIndex
-            ) { Text("Next") }
+            Button(onClick = { routeVm.next() }) {
+                Text(text = stringResource(R.string.next))
+            }
         }
+
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // All steps list
-        Text("All steps", style = MaterialTheme.typography.titleMedium)
+        Text(text = stringResource(R.string.all_steps))
         Spacer(modifier = Modifier.height(8.dp))
 
         LazyColumn {
